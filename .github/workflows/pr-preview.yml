@@ -1,0 +1,26 @@
+name: PR preview
+on:
+  pull_request:
+    # `closed` must be listed, or previews are never removed.
+    types: [opened, reopened, synchronize, closed]
+    paths:
+      - 'packages/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
+      - 'tsconfig*.json'
+      - '.github/workflows/pr-preview.yml'
+
+permissions: {}
+
+jobs:
+  preview:
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-preview.yml@v2
+    permissions:
+      contents: write # push to gh-pages
+      pull-requests: write # the preview comment
+    with:
+      publish-dir: ./packages/react-image-compare/storybook-static
+      build-command: pnpm build && pnpm build:doc
+      node-version: lts/*
