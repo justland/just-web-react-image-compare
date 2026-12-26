@@ -25,9 +25,11 @@ jobs:
 
   docgen:
     permissions:
-      contents: write
-    uses: justland/.github/.github/workflows/pnpm-docs.yml@main
+      contents: write # push to gh-pages
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-deploy.yml@v2
     needs: release
     if: github.ref == 'refs/heads/main'
     with:
       publish-dir: ./packages/react-image-compare/storybook-static
+      build-command: pnpm build && pnpm build:doc
+      node-version: lts/*
